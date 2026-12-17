@@ -10,7 +10,8 @@ The beat, in any genre. It does one of two jobs:
 
 - **The sound for a song.** When there are lyrics, the music model makes the beat and the voice
   together, in one go. So this sets what it plays: the genre, the tempo, the key, the instruments, the
-  voice and the mood. (No app sings new vocals over a beat you already have.)
+  voice and the mood. (To sing over a beat you already made, Suno's Add Vocals takes an uploaded
+  beat, if their Suno plan has it: see `making.md`.)
 - **A beat on its own:** an instrumental to rap over, for a video, a podcast intro, or studying.
 
 ## The tool

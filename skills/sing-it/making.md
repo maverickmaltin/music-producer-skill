@@ -7,8 +7,9 @@
 - `make.html` is a page with copy buttons for the title, the sound and the lyrics, and the steps for
   Suno and ElevenMusic.
 
-A song is made in one go, the music and the voice together. No app sings new vocals over a beat you
-already have, so a "beat" here is an instrumental, and a song comes with its own beat.
+A song is made in one go, the music and the voice together, and a "beat" here is an instrumental.
+To sing over a beat they already made, Suno has **Add Vocals**: upload the beat, paste the lyrics
+and the sound, and `add` what comes back like any take. Check their Suno plan has it first.
 
 ## With Higgsfield (Claude makes it)
 
