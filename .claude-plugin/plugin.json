@@ -1,0 +1,10 @@
+{
+  "name": "music-producer",
+  "description": "Five free Claude skills that turn Claude into your own music producer: it writes the lyrics, makes the beat in any genre, sings it with real vocals, makes the cover art, and makes a full diss track about your friend from their name and three things they'd hate you to bring up. No credits get spent until you say yes.",
+  "version": "1.0.0",
+  "author": { "name": "Maverick Maltin", "url": "https://mavgpt.ai" },
+  "homepage": "https://github.com/maverickmaltin/music-producer-skill",
+  "repository": "https://github.com/maverickmaltin/music-producer-skill",
+  "license": "MIT",
+  "keywords": ["music producer", "songwriting", "lyrics", "beats", "AI music", "diss track", "cover art", "ElevenLabs Music", "Suno", "Higgsfield"]
+}

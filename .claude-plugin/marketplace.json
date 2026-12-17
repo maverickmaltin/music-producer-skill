@@ -1,0 +1,15 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "music-producer-skill",
+  "description": "The Music Producer skill: five free Claude skills that write, produce and sing any song you can imagine",
+  "owner": { "name": "Maverick Maltin", "url": "https://mavgpt.ai" },
+  "plugins": [
+    {
+      "name": "music-producer",
+      "description": "Five Claude skills for your own songs: the lyrics, the beat in any genre, real vocals, the cover art, and a diss track about your friend.",
+      "source": "./",
+      "category": "entertainment",
+      "homepage": "https://github.com/maverickmaltin/music-producer-skill"
+    }
+  ]
+}

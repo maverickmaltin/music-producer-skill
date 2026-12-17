@@ -1,0 +1,188 @@
+{
+  "trap": {
+    "name": "Trap", "aliases": ["hip-hop trap", "rap", "diss"], "bpm": 140, "key": "C minor", "flow": "rap",
+    "sound": "Hard-hitting trap, booming 808 bass, crisp rolling hi-hats, snappy claps, dark piano and bell melody",
+    "voice": "Confident male rap vocals, punchy rhythmic delivery, hype ad-libs",
+    "look": "mixtape", "tips": "A punchline at the end of every second line. Short ad-libs in brackets: (yeah), (facts)."
+  },
+  "drill": {
+    "name": "UK drill", "aliases": ["uk drill"], "bpm": 142, "key": "F minor", "flow": "rap",
+    "sound": "UK drill beat, sliding 808 bass glides, skippy syncopated hi-hats, dark orchestral strings",
+    "voice": "Cold, laid-back male rap vocals with a London accent, menacing flow",
+    "look": "mixtape", "tips": "Deadpan, cold lines land best. Rhyme inside the line as well as at the end."
+  },
+  "boom-bap": {
+    "name": "Boom bap", "aliases": ["90s hip-hop", "old school", "old-school rap"], "bpm": 90, "key": "A minor", "flow": "rap",
+    "sound": "1990s boom bap hip-hop, dusty punchy drum break, jazzy sampled-style piano, upright bass, vinyl crackle",
+    "voice": "Clear male rap vocals, witty storytelling flow",
+    "look": "mixtape", "tips": "Storytelling with details. Lines can run longer here (12 to 16 syllables), so keep fewer of them."
+  },
+  "hip-hop": {
+    "name": "Hip-hop", "aliases": ["hiphop", "rap song"], "bpm": 95, "key": "G minor", "flow": "rap",
+    "sound": "Modern hip-hop, punchy drums, deep bass, catchy synth hook, crisp mix",
+    "voice": "Charismatic male rap vocals, clear and confident, with a melodic sung hook",
+    "look": "mixtape", "tips": "The hook can be sung while the verses are rapped."
+  },
+  "pop": {
+    "name": "Pop", "aliases": ["pop song", "dance pop"], "bpm": 118, "key": "G major", "flow": "sung",
+    "sound": "Modern pop, bright synths, punchy drums, catchy hooks, polished radio mix",
+    "voice": "Bright female pop vocals, catchy and confident, stacked harmonies on the chorus",
+    "look": "soft", "tips": "Short lines, a chorus anyone can sing on the second listen, the title in its first line."
+  },
+  "pop-punk": {
+    "name": "Pop-punk", "aliases": ["pop punk", "emo", "punk"], "bpm": 168, "key": "E major", "flow": "sung",
+    "sound": "2000s pop-punk, fast palm-muted electric guitars, driving drums, bouncy bass",
+    "voice": "Bratty male pop-punk vocals, gang vocals shouting along on the chorus",
+    "look": "mixtape", "tips": "Fast and sarcastic. Gang-shout lines in the chorus work great: (hey!)."
+  },
+  "rock": {
+    "name": "Rock", "aliases": ["arena rock", "classic rock", "rock song"], "bpm": 122, "key": "E minor", "flow": "sung",
+    "sound": "Arena rock, big distorted guitars, pounding drums, anthemic chorus, guitar solo",
+    "voice": "Gritty, powerful male rock vocals",
+    "look": "mixtape", "tips": "Big open vowels to belt on the chorus (oh, high, night, go)."
+  },
+  "metal": {
+    "name": "Metal", "aliases": ["heavy metal", "metalcore"], "bpm": 150, "key": "D minor", "flow": "sung",
+    "sound": "Heavy metal, chugging down-tuned guitars, double-kick drums, epic riffs, a shredding solo",
+    "voice": "Aggressive male metal vocals, screamed verses, soaring sung chorus",
+    "look": "mixtape", "tips": "Dramatic over the top lines work. The chorus should be the sung, catchy part."
+  },
+  "country": {
+    "name": "Country", "aliases": ["country song", "nashville"], "bpm": 100, "key": "G major", "flow": "sung",
+    "sound": "Modern country, acoustic and electric guitars, banjo, pedal steel, steady drums",
+    "voice": "Warm male country vocals with a Southern twang",
+    "look": "retro", "tips": "Plain everyday details (the truck, the porch, Friday night) and a twist in the last chorus."
+  },
+  "rnb": {
+    "name": "R&B", "aliases": ["r&b", "r and b", "rnb song"], "bpm": 92, "key": "Eb major", "flow": "sung",
+    "sound": "Smooth modern R&B, warm electric piano, soft 808s, finger snaps, lush pads",
+    "voice": "Silky female R&B vocals with runs and harmonies",
+    "look": "soft", "tips": "Leave space: fewer words, long vowels to run on."
+  },
+  "soul": {
+    "name": "Soul", "aliases": ["motown", "60s soul"], "bpm": 108, "key": "C major", "flow": "sung",
+    "sound": "1960s soul and Motown, horn section, tambourine, groovy bass, piano, backing singers",
+    "voice": "Powerful soulful male lead vocals with backing singers answering",
+    "look": "retro", "tips": "Call and response: the backing singers answer in brackets (oh yeah)."
+  },
+  "gospel": {
+    "name": "Gospel", "aliases": ["choir"], "bpm": 76, "key": "Ab major", "flow": "sung",
+    "sound": "Gospel, Hammond organ, piano, hand claps, full choir",
+    "voice": "Soaring lead vocals with a full gospel choir answering",
+    "look": "soft", "tips": "Build it: quiet first verse, the choir joins, the last chorus goes up."
+  },
+  "reggaeton": {
+    "name": "Reggaeton", "aliases": ["latin", "dembow"], "bpm": 95, "key": "A minor", "flow": "mixed",
+    "sound": "Reggaeton, dembow rhythm, deep bass, Latin synths and percussion",
+    "voice": "Smooth male Latin pop vocals, half sung, half rapped",
+    "look": "neon", "tips": "Spanish, English or both: say which in the voice (Spanish vocals)."
+  },
+  "afrobeats": {
+    "name": "Afrobeats", "aliases": ["afrobeat", "afropop", "amapiano"], "bpm": 104, "key": "A minor", "flow": "mixed",
+    "sound": "Afrobeats, bouncy syncopated percussion, shakers, warm guitar licks, groovy bass",
+    "voice": "Smooth male afrobeats vocals, melodic and laid-back",
+    "look": "soft", "tips": "Short repeated phrases make the hook."
+  },
+  "kpop": {
+    "name": "K-pop", "aliases": ["k-pop", "k pop"], "bpm": 124, "key": "Bb minor", "flow": "mixed",
+    "sound": "K-pop, glossy synths, hard-hitting drums, a dramatic build, a rap break and a huge chorus",
+    "voice": "Bright sung vocals and sharp rap verses, group style",
+    "look": "neon", "tips": "Switch it up: sung verse, rap break, giant chorus. English is fine."
+  },
+  "edm": {
+    "name": "EDM", "aliases": ["dance", "house", "electronic", "festival"], "bpm": 126, "key": "F minor", "flow": "sung",
+    "sound": "Festival EDM, four-on-the-floor kick, rising build-up, huge synth drop",
+    "voice": "Powerful female dance vocals",
+    "look": "neon", "tips": "Few words: a short chant before the drop works better than a long verse."
+  },
+  "dnb": {
+    "name": "Drum and bass", "aliases": ["drum & bass", "drum n bass", "jungle"], "bpm": 174, "key": "G minor", "flow": "sung",
+    "sound": "Drum and bass, fast rolling breakbeats, deep rolling sub bass, atmospheric pads",
+    "voice": "Airy, floating female vocals",
+    "look": "neon", "tips": "The vocals float over the beat at half speed: keep lines short."
+  },
+  "lofi": {
+    "name": "Lo-fi", "aliases": ["lo-fi", "lofi hip-hop", "chill", "study"], "bpm": 80, "key": "F major", "flow": "sung",
+    "sound": "Lo-fi hip-hop, dusty laid-back drums, mellow Rhodes chords, soft bass, vinyl crackle",
+    "voice": "Soft, relaxed, breathy vocals",
+    "look": "soft", "beat_len": 120, "tips": "Usually a beat with no words. With words: few, soft and slow."
+  },
+  "jazz": {
+    "name": "Swing jazz", "aliases": ["swing", "big band", "crooner"], "bpm": 130, "key": "Bb major", "flow": "sung",
+    "sound": "Big band swing, brass section, walking upright bass, brushed drums, piano",
+    "voice": "Smooth crooner male vocals",
+    "look": "minimal", "tips": "Wordplay and charm. Old-fashioned phrasing fits."
+  },
+  "broadway": {
+    "name": "Broadway", "aliases": ["musical", "show tune", "musical theatre", "musical theater"], "bpm": 120, "key": "D major", "flow": "sung",
+    "sound": "Broadway show tune, full pit orchestra, theatrical and big",
+    "voice": "Big theatrical vocals, every word crystal clear",
+    "look": "minimal", "tips": "It tells a story. Clever rhymes are the whole point here."
+  },
+  "opera": {
+    "name": "Opera", "aliases": ["aria", "operatic", "classical"], "bpm": 72, "key": "C minor", "flow": "sung",
+    "sound": "Dramatic operatic aria, full symphony orchestra, timpani, grand and tragic",
+    "voice": "Powerful operatic tenor",
+    "look": "minimal", "tips": "Tiny everyday problems sung as tragedy: few words, each one held."
+  },
+  "shanty": {
+    "name": "Sea shanty", "aliases": ["sea shanty", "pirate", "drinking song"], "bpm": 100, "key": "D minor", "flow": "sung",
+    "sound": "Sea shanty, foot stomps and hand claps, accordion, fiddle, a rowdy crew singing along",
+    "voice": "Rough deep male lead with a crew of sailors answering every line",
+    "look": "mixtape", "tips": "Call and response: the crew answers in brackets (heave ho!)."
+  },
+  "synthpop": {
+    "name": "80s synth-pop", "aliases": ["80s", "synth-pop", "synthwave", "new wave"], "bpm": 118, "key": "A minor", "flow": "sung",
+    "sound": "1980s synth-pop, gated reverb drums, shimmering analog synths, punchy synth bass",
+    "voice": "Cool, emotional male new-wave vocals",
+    "look": "retro", "tips": "Moody and a little dramatic. Neon city at night."
+  },
+  "disco": {
+    "name": "Disco", "aliases": ["70s", "funk", "disco song"], "bpm": 120, "key": "A minor", "flow": "sung",
+    "sound": "1970s disco, four-on-the-floor beat, funky bass, string section, wah guitar",
+    "voice": "Big joyful female disco vocals",
+    "look": "retro", "tips": "Dance-floor chants and a big held note at the end of the chorus."
+  },
+  "reggae": {
+    "name": "Reggae", "aliases": ["roots reggae", "dub"], "bpm": 76, "key": "G major", "flow": "sung",
+    "sound": "Roots reggae, offbeat guitar skank, deep bass, one-drop drums, organ bubble",
+    "voice": "Laid-back, warm reggae vocals",
+    "look": "retro", "tips": "Easy and relaxed: short lines with room between them."
+  },
+  "folk": {
+    "name": "Folk", "aliases": ["acoustic", "indie folk", "singer-songwriter"], "bpm": 96, "key": "G major", "flow": "sung",
+    "sound": "Acoustic folk, fingerpicked guitar, harmonica, soft percussion, warm and intimate",
+    "voice": "Gentle, warm vocals",
+    "look": "minimal", "tips": "Honest small details. It can be funny in a deadpan way."
+  },
+  "ballad": {
+    "name": "Piano ballad", "aliases": ["love song", "piano", "emotional"], "bpm": 70, "key": "C major", "flow": "sung",
+    "sound": "Emotional piano ballad, swelling strings, soft and intimate",
+    "voice": "Heartfelt, emotional vocals",
+    "look": "soft", "tips": "Few lines, held long. A ballad about something silly is very funny."
+  },
+  "kids": {
+    "name": "Kids' song", "aliases": ["children's song", "nursery rhyme", "kids"], "bpm": 112, "key": "C major", "flow": "sung",
+    "sound": "Cheerful children's song, ukulele, glockenspiel, hand claps, playful",
+    "voice": "Cheerful sing-along vocals",
+    "look": "soft", "tips": "Simple words, lots of repetition, a chorus a five-year-old can sing."
+  },
+  "christmas": {
+    "name": "Christmas", "aliases": ["holiday", "xmas", "festive"], "bpm": 120, "key": "F major", "flow": "sung",
+    "sound": "Classic Christmas song, sleigh bells, big band brass, warm strings, festive and bright",
+    "voice": "Warm crooner vocals with a festive choir",
+    "look": "minimal", "tips": "Snow, lights, family chaos. Sleigh bells do the rest."
+  },
+  "mariachi": {
+    "name": "Mariachi", "aliases": ["ranchera", "mexican"], "bpm": 110, "key": "G major", "flow": "sung",
+    "sound": "Mariachi band, bright trumpets, violins, guitarron and vihuela, festive",
+    "voice": "Passionate male ranchera vocals with joyful shouts",
+    "look": "retro", "tips": "Big emotion, and a shout between lines in brackets (ay ay ay!)."
+  },
+  "barbershop": {
+    "name": "Barbershop quartet", "aliases": ["barbershop", "a cappella", "acapella"], "bpm": 92, "key": "Bb major", "flow": "sung",
+    "sound": "A cappella barbershop quartet, tight four-part harmony, no instruments",
+    "voice": "Four male voices singing in close harmony",
+    "look": "minimal", "tips": "Old-timey and wholesome, which makes a roast even funnier."
+  }
+}
