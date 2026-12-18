@@ -64,14 +64,15 @@ Write `lyrics.txt` in the format in `songwriting.md`, and:
 - **Ad-libs** in brackets: (yeah), (facts), (no), (Danny!).
 - **Clean.** It lands harder without swearing, and it's safe for the family group chat. Explicit only
   if they ask.
-- **The outro shows it's love:** "Love you, man (ha!)".
+- **It ends on love:** the last lines of the last verse show it, before the final chorus: "We roast
+  you 'cause we love you, that's the truth, my man".
 - **Nothing that finds them:** no surname, address, school or workplace.
 
-`new` writes the shape for the genre. A rap diss (trap, drill, boom bap) runs about 1:30: an intro
-of 2 lines, a 4-line chorus, a verse of 12, the chorus, a verse of 12 to 14, the chorus, and a
-2-line outro. A sung one (pop-punk, country, Broadway and the rest) has verses of 4 to 6 lines, a
-2-line pre-chorus, the chorus three times and a 2-line bridge: about 30 lines. Keep it under about
-1:45, so it fits Higgsfield's 2:00.
+`new` writes the shape for the genre, sized for Higgsfield: it takes at most 31 lines, the [section]
+tags counted. A rap diss (trap, drill, boom bap) runs about a minute: an intro of 2 lines, a verse of
+8, the 4-line chorus, a verse of 8, and the chorus again. A sung one (pop-punk, country, Broadway and
+the rest) has verses of 4, a 2-line pre-chorus, the chorus three times and a 2-line bridge. Keep it
+under 31 lines and about 1:45, so it fits Higgsfield.
 
 Run `check`. On top of the format, it checks the name is in the chorus, each of the three things is
 in the lyrics, and nothing off limits slipped in. Fix it until it says LOOKS GOOD, then show them the lyrics.
@@ -90,7 +91,7 @@ name huge, with a "WARNING / CONTAINS FACTS" sticker. A bright, close-up photo o
 Run `make`. Then follow `making.md`:
 
 - **With Higgsfield:** price it with `estimate_audio_cost` and `make.json`, ask with that price
-  ("Make it with Higgsfield? It's 13 credits." About 13 for a 1:30 song, 17 for 2:00), and on a yes make it, wait for it, and `add` it.
+  ("Make it with Higgsfield? It's 9 credits." About 9 for a 1-minute song, 13 for 1:30), and on a yes make it, wait for it, and `add` it.
 - **Free:** open `make.html`. In Suno, Custom mode: paste the lyrics, the sound and the title, and
   press Create. When it's downloaded, `add --latest --from Suno`.
 

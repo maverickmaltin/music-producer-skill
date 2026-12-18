@@ -34,6 +34,8 @@ prices and how to check a take. The lyric rules are in `songwriting.md`.
 ## 2. Make it
 
 Run `make`. It writes the Higgsfield request and the free copy-paste page, and gives the price.
+Higgsfield takes at most 31 lines with the [section] tags: over that, `make` writes no Higgsfield
+request and says how many lines to cut (Suno takes it as it is).
 
 - **With Higgsfield connected:** price it with `estimate_audio_cost`, ask with the number, and on a
   yes make it, wait for it and `add` it (the steps are in `making.md`).

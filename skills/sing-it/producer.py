@@ -43,6 +43,9 @@ MODEL = "elevenlabs_music_v2_5"
 MODEL_CHEAP = "elevenlabs_music_v2"
 PRICE = {MODEL: 0.1453, MODEL_CHEAP: 0.064}   # Higgsfield credits a second, December 2026
 LYRIC_MAX = 120                                # seconds: the longest song with your own lyrics on Higgsfield
+LINES_MAX = 31                                 # lines of your own lyrics Higgsfield's music models take, the
+                                               # [section] tags counted and blank lines not: 32 fails, at any
+                                               # length, with just "Something went wrong" (tested December 2026)
 STYLE_WARN = 450
 LYRICS_WARN = 3000
 COVER = 3000
@@ -928,6 +931,9 @@ def lyric_issues(text, s, G):
     if info["chars"] > LYRICS_WARN:
         warn.append(f"The lyrics are {info['chars']:,} characters. Some apps cap them at about 3,000, and it's a lot "
                     "for a two-minute song.")
+    info["model_lines"] = model_lines(text)
+    if info["model_lines"] > LINES_MAX:
+        warn.append(too_many_lines(info["model_lines"]) + " Suno takes it as it is.")
     return fix, warn, note, info
 
 
@@ -941,6 +947,17 @@ def lyrics_for_model(text):
             out_.append(f"[{sec['tag']}]")
         out_ += [l for _n, l in sec["lines"]]
     return "\n".join(out_).strip()
+
+
+def model_lines(text):
+    """The lines Higgsfield counts: the lyrics and the [section] tags, not the blank lines."""
+    return sum(1 for l in lyrics_for_model(text).splitlines() if l.strip())
+
+
+def too_many_lines(n):
+    return (f"For Higgsfield it's {n} lines with the [section] tags, and its music models take at most {LINES_MAX} "
+            f"(blank lines don't count): more fails with just \"Something went wrong\". Cut {n - LINES_MAX}: shorter "
+            "verses, a chorus fewer, or no intro or outro.")
 
 
 def lyric_sheet(text):
@@ -1059,13 +1076,15 @@ def cmd_genres(args):
 
 
 def skeleton(G, diss=False):
+    """The section tags for the genre's shape. Each shape fits Higgsfield's 31 lines with its tags: rap 2, 8, 4,
+    8, 4 (26 lines); sung 4, 2, 4, 4, 4, 2, 4 (24); mixed 2, 4, 4, 4, 4, 2, 4 (24)."""
     flow = G.get("flow", "sung")
     if flow == "rap":
-        tags = ["Intro", "Chorus", "Verse 1", "Chorus", "Verse 2", "Chorus", "Outro"]
+        tags = ["Intro", "Verse 1", "Chorus", "Verse 2", "Chorus"]
     elif flow == "mixed":
-        tags = ["Intro", "Verse 1", "Pre-Chorus", "Chorus", "Verse 2", "Chorus", "Bridge", "Chorus"]
+        tags = ["Intro", "Verse 1", "Chorus", "Verse 2", "Chorus", "Bridge", "Chorus"]
     else:
-        tags = ["Verse 1", "Pre-Chorus", "Chorus", "Verse 2", "Pre-Chorus", "Chorus", "Bridge", "Chorus", "Outro"]
+        tags = ["Verse 1", "Pre-Chorus", "Chorus", "Verse 2", "Chorus", "Bridge", "Chorus"]
     return "\n\n".join(f"[{t}]" for t in tags) + "\n"
 
 
@@ -1141,10 +1160,14 @@ def cmd_check(args):
         out("SECTIONS", " · ".join(parts) + f"  ({info['lines']} lines)")
         est = estimate(info["secs"], G, s["bpm"])
         how = {"rap": "a line a bar", "sung": "a line every two bars", "mixed": "a line every bar and a half"}[G["flow"]]
-        fits = (f"Fits Higgsfield's {mmss(LYRIC_MAX)} for your own lyrics." if est <= LYRIC_MAX - 3 else
-                f"Longer than Higgsfield's {mmss(LYRIC_MAX)} for your own lyrics: for Higgsfield, cut about "
-                f"{max(1, math.ceil((est - LYRIC_MAX + 6) / (240.0 / s['bpm'] * line_bars(G))))} lines. "
-                "ElevenMusic and Suno take it as it is.")
+        if est > LYRIC_MAX - 3:
+            fits = (f"Longer than Higgsfield's {mmss(LYRIC_MAX)} for your own lyrics: for Higgsfield, cut about "
+                    f"{max(1, math.ceil((est - LYRIC_MAX + 6) / (240.0 / s['bpm'] * line_bars(G))))} lines. "
+                    "ElevenMusic and Suno take it as it is.")
+        elif info["model_lines"] > LINES_MAX:
+            fits = f"Short enough for Higgsfield's {mmss(LYRIC_MAX)}, but over its {LINES_MAX} lines (below)."
+        else:
+            fits = f"Fits Higgsfield's {mmss(LYRIC_MAX)} and {LINES_MAX} lines for your own lyrics."
         out("LENGTH", f"about {mmss(est)} at {s['bpm']} BPM ({how}). {fits}")
         if est < 35:
             notes.append("It's under 40 seconds: more like a jingle. Fine if that's the idea.")
@@ -1219,7 +1242,7 @@ document.querySelectorAll('button[data-copy]').forEach(function(b){
 """
 
 
-def write_make_page(d, s, G, style, lyrics, beat, secs, model):
+def write_make_page(d, s, G, style, lyrics, beat, secs, model, too_many=0):
     e = html.escape
     title = s["title"]
     cr = credits(model, secs)
@@ -1255,11 +1278,17 @@ def write_make_page(d, s, G, style, lyrics, beat, secs, model):
                 "<ol>" + "".join(f"<li>{x}</li>" for x in suno_steps) + "</ol></div>")
     body.append('<div class="app"><h4>ElevenMusic</h4><span class="tag">Free: about 25 songs and 5 downloads a day</span>'
                 "<ol>" + "".join(f"<li>{x}</li>" for x in el_steps) + "</ol></div>")
-    body.append('<div class="app"><h4>Higgsfield</h4>'
-                f'<span class="tag paid">Credits: about {max(1, round(cr))}</span>'
-                "<ol><li>Tell Claude: <b>make it with Higgsfield</b>.</li>"
-                "<li>It checks the exact price first and asks before it spends anything.</li>"
-                "<li>The song comes straight back into this folder.</li></ol></div></div>")
+    if too_many:
+        body.append('<div class="app"><h4>Higgsfield</h4><span class="tag paid">Too many lines</span>'
+                    f"<ol><li>These lyrics are {too_many} lines with the section names, and Higgsfield takes up to "
+                    f"{LINES_MAX}.</li><li>Tell Claude: <b>cut it to {LINES_MAX} lines for Higgsfield</b>.</li>"
+                    "<li>Or make this one free in Suno.</li></ol></div></div>")
+    else:
+        body.append('<div class="app"><h4>Higgsfield</h4>'
+                    f'<span class="tag paid">Credits: about {max(1, round(cr))}</span>'
+                    "<ol><li>Tell Claude: <b>make it with Higgsfield</b>.</li>"
+                    "<li>It checks the exact price first and asks before it spends anything.</li>"
+                    "<li>The song comes straight back into this folder.</li></ol></div></div>")
     body.append('<div class="after"><b>When it\'s made:</b> download it (MP3 or WAV) and tell Claude <b>it\'s in my '
                 "Downloads</b>. It masters it to streaming loudness, puts the cover and the lyrics inside, and makes a "
                 "video of it you can send in any group chat.</div>")
@@ -1304,21 +1333,31 @@ def cmd_make(args):
                         "lyrics, so the end would be cut. Shorten them for Higgsfield. The free apps take it as it is.")
         lyrics = lyrics_for_model(text)
         params = {"model": model, "prompt": style, "duration": secs, "lyrics": lyrics}
-    write_json(d / "make.json", {"higgsfield": params,
+    too_many = 0 if beat else info["model_lines"]
+    too_many = too_many if too_many > LINES_MAX else 0
+    write_json(d / "make.json", {"higgsfield": None if too_many else params,
                                  "copy": {"title": s["title"], "style": style, "lyrics": lyrics},
                                  "made": datetime.date.today().isoformat()})
-    write_make_page(d, s, G, style, lyrics, beat, secs, model)
+    write_make_page(d, s, G, style, lyrics, beat, secs, model, too_many)
     cr = credits(model, secs)
     what = "a beat with no vocals" if beat else "with your lyrics"
-    out("HIGGSFIELD", f"{model}, {secs} s, {what}: about {cr:.0f} credits (at December 2026 prices)")
-    if model == MODEL:
-        out("", f"a cheaper draft: make --cheap uses {MODEL_CHEAP}, about {credits(MODEL_CHEAP, secs):.0f} credits "
-                f"(v2.5 {'sounds' if beat else 'sings'} better)")
-    out("PARAMS", f'{d / "make.json"} ("higgsfield"): price them with estimate_audio_cost, then generate_audio')
+    if too_many:
+        out("FIX", too_many_lines(too_many) + " So there's no Higgsfield request in make.json yet: cut them, run "
+                   "check, then make again.")
+    else:
+        out("HIGGSFIELD", f"{model}, {secs} s, {what}: about {cr:.0f} credits (at December 2026 prices)")
+        if model == MODEL:
+            out("", f"a cheaper draft: make --cheap uses {MODEL_CHEAP}, about {credits(MODEL_CHEAP, secs):.0f} credits "
+                    f"(v2.5 {'sounds' if beat else 'sings'} better)")
+        out("PARAMS", f'{d / "make.json"} ("higgsfield"): price them with estimate_audio_cost, then generate_audio')
     out("FREE", f"make.html: copy the title{' and the sound' if beat else ', the sound and the lyrics'} into "
                 "Suno or ElevenMusic")
     out("OPEN IT", (d / "make.html").as_uri())
-    out("NEXT", "ask before spending any credits. When the song's made: add it (add URL, or add --latest from Downloads)")
+    if too_many:
+        out("NEXT", f"for Higgsfield, cut the lyrics to {LINES_MAX} lines with their tags, then make again. Or make it "
+                    "free in Suno from make.html, as it is")
+    else:
+        out("NEXT", "ask before spending any credits. When the song's made: add it (add URL, or add --latest from Downloads)")
 
 
 # ---------------------------------------------------------------- commands: add

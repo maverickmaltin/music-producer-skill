@@ -30,13 +30,20 @@ Use this when the Higgsfield connector is connected (its tools include `generate
    2, 3...) and says how long it is. No URL? Ask them to download it from the Higgsfield panel, then
    run `add --latest --from Higgsfield`.
 
+**31 lines at most.** Both music models on Higgsfield take up to 31 lines of your own lyrics, the
+[section] tags counted and blank lines not. One more fails with just "Something went wrong", however
+long the song, so over 31 `make` writes no Higgsfield request (`"higgsfield": null`) and says how
+many to cut: a shorter verse, a chorus fewer, or no intro or outro. Cut them, `check`, and `make`
+again. Suno takes the long version as it is.
+
 A job that fails says why: an artist or song name in the sound or the lyrics (take it out), or
-something it won't sing (tone it down). Fix it, run `make`, and price it again.
+something it won't sing (tone it down). Fix it, run `make`, and price it again. A failed job costs
+nothing.
 
 **Prices** (December 2026; always check the real price first): `elevenlabs_music_v2_5`, about 0.145
-credits a second (1:30 is about 13 credits, 2:00 about 17). `elevenlabs_music_v2`, about 0.064 a
-second (2:00 is about 8). A song with your own lyrics can be up to 2:00 long on Higgsfield. A beat can
-be longer.
+credits a second (1:00 is about 9 credits, 1:30 about 13, 2:00 about 17). `elevenlabs_music_v2`,
+about 0.064 a second (2:00 is about 8). A song with your own lyrics can be up to 2:00 and 31 lines
+on Higgsfield. A beat can be longer.
 
 ## Free: Suno or ElevenMusic (they paste it in)
 

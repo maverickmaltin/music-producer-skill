@@ -25,16 +25,19 @@ problems. This is the craft.
 
 ## The shape
 
-`producer.py new` writes the usual shape for the genre's flow:
+`producer.py new` writes the usual shape for the genre's flow. Each one fits Higgsfield, which takes
+at most 31 lines of your own lyrics, the [section] tags counted and blank lines not. One line more and
+the song fails, with just "Something went wrong".
 
-| Flow | Shape | About 2 minutes |
+| Flow | Shape | Lines |
 | --- | --- | --- |
-| Rap (trap, drill, boom bap, hip-hop) | Intro, Chorus, Verse 1, Chorus, Verse 2, Chorus, Outro | two verses of 12 to 16 bars, a 4-line chorus three times: about 40 lines |
-| Sung (pop, rock, country, ballads and most others) | Verse 1, Pre-Chorus, Chorus, Verse 2, Pre-Chorus, Chorus, Bridge, Chorus, Outro | verses of 4, a 4-line chorus: about 26 lines |
-| Mixed (reggaeton, afrobeats, K-pop) | Intro, Verse 1, Pre-Chorus, Chorus, Verse 2, Chorus, Bridge, Chorus | about 32 lines |
+| Rap (trap, drill, boom bap, hip-hop) | Intro, Verse 1, Chorus, Verse 2, Chorus | an intro of 2, verses of 8 bars, a 4-line chorus twice: 26 lines, 31 with the tags (about 1:00 at 140 BPM) |
+| Sung (pop, rock, country, ballads and most others) | Verse 1, Pre-Chorus, Chorus, Verse 2, Chorus, Bridge, Chorus | verses of 4, a 2-line pre-chorus and bridge, a 4-line chorus three times: 24 lines, 31 with the tags |
+| Mixed (reggaeton, afrobeats, K-pop) | Intro, Verse 1, Chorus, Verse 2, Chorus, Bridge, Chorus | an intro of 2, verses of 4, a 2-line bridge, a 4-line chorus three times: 24 lines, 31 with the tags |
 
-`check` gives the length at the song's tempo. Higgsfield sings your own lyrics for up to 2:00, so
-for Higgsfield keep it under that. Suno and ElevenMusic take longer songs.
+`check` gives the length at the song's tempo and counts the lines. Higgsfield sings your own lyrics
+for up to 2:00 and 31 lines, so for Higgsfield keep it inside both. Suno and ElevenMusic take longer
+songs.
 
 ## The craft
 
